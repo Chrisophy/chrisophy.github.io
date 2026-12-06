@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrisophy – Projekte</title>
+<meta name="description" content="Meine Projekte: Kodi-Addons, Web-Apps und mehr.">
+<style>
+:root{
+  --bg:#0b0f17;--card:#131a26;--card2:#18212f;--line:#222d3f;
+  --text:#e8edf5;--muted:#8d9ab0;--accent:#4da3ff;--accent2:#7c5cff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+  background-image:radial-gradient(900px 400px at 15% -10%,rgba(77,163,255,.14),transparent 60%),
+                   radial-gradient(700px 400px at 90% 0%,rgba(124,92,255,.12),transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 36px}
+.badge{
+  display:inline-block;font-size:.8rem;color:var(--accent);
+  border:1px solid rgba(77,163,255,.35);background:rgba(77,163,255,.08);
+  padding:4px 12px;border-radius:999px;margin-bottom:18px;
+}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 10px;letter-spacing:-.02em;line-height:1.1}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:1.05rem;max-width:620px;margin:0 0 24px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;
+  font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--card);
+  transition:.15s;cursor:pointer;color:var(--text);
+}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#fff}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin:28px 0 18px;
+}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.tab{
+  border:none;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;
+  font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+}
+.tab.active{background:var(--card2);color:var(--text)}
+.search{
+  flex:1;min-width:180px;max-width:320px;padding:10px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.92rem;
+}
+.search:focus{outline:none;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-bottom:40px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+  display:flex;flex-direction:column;gap:10px;transition:.18s;
+}
+.card:hover{border-color:rgba(77,163,255,.5);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h3{margin:0;font-size:1.08rem;word-break:break-word}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.pill{padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card2)}
+.pill.live{color:#5be3a0;border-color:rgba(91,227,160,.35);background:rgba(91,227,160,.08)}
+.actions{display:flex;gap:8px;margin-top:4px}
+.actions .btn{padding:8px 12px;font-size:.84rem}
+.state{color:var(--muted);text-align:center;padding:50px 10px;grid-column:1/-1}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.9rem}
+.stats b{display:block;color:var(--text);font-size:1.4rem}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Open Source &amp; Eigenbau</span>
+    <h1>Hi, ich bin <span>Chrisophy</span></h1>
+    <p class="sub">Kodi-Addons, Web-Apps und kleine Tools rund um Medien und Unterhaltung. Hier findest du alle meine Projekte an einem Ort.</p>
+    <div class="links">
+      <a class="btn primary" href="#projekte">Projekte ansehen</a>
+      <a class="btn" href="https://github.com/Chrisophy" target="_blank" rel="noopener">GitHub-Profil</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap" id="projekte">
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-mode="live">Live-Seiten</button>
+      <button class="tab" data-mode="all">Alle Projekte</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Suchen …" aria-label="Projekte durchsuchen">
+  </div>
+  <div class="grid" id="grid">
+    <div class="state">Lade Projekte …</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Chrisophy · Diese Seite listet meine GitHub-Projekte automatisch auf.</div>
+</footer>
+
+<script>
+(function(){
+  var USER = "Chrisophy";
+  var SELF = (USER + ".github.io").toLowerCase();
+  var repos = [];
+  var mode = "live";
+  var grid = document.getElementById("grid");
+  var search = document.getElementById("search");
+  var stats = document.getElementById("stats");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function pagesUrl(r){
+    if (r.homepage && /^https?:\/\//i.test(r.homepage)) return r.homepage;
+    return "https://" + SELF + "/" + encodeURIComponent(r.name) + "/";
+  }
+
+  function fmtDate(d){
+    try { return new Date(d).toLocaleDateString("de-DE",{year:"numeric",month:"short",day:"numeric"}); }
+    catch(e){ return ""; }
+  }
+
+  function render(){
+    var q = search.value.trim().toLowerCase();
+    var list = repos.filter(function(r){
+      if (mode === "live" && !r.has_pages) return false;
+      if (!q) return true;
+      return (r.name + " " + (r.description || "") + " " + (r.language || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!list.length){
+      grid.innerHTML = '<div class="state">Keine Projekte gefunden.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(r){
+      var live = r.has_pages;
+      return '<article class="card">' +
+        '<h3>' + esc(r.name.replace(/[-_]/g," ")) + '</h3>' +
+        '<p>' + esc(r.description || "Keine Beschreibung.") + '</p>' +
+        '<div class="meta">' +
+          (live ? '<span class="pill live">● Live</span>' : '') +
+          (r.language ? '<span class="pill">' + esc(r.language) + '</span>' : '') +
+          '<span class="pill">Aktualisiert ' + esc(fmtDate(r.pushed_at)) + '</span>' +
+        '</div>' +
+        '<div class="actions">' +
+          (live ? '<a class="btn primary" target="_blank" rel="noopener" href="' + esc(pagesUrl(r)) + '">Öffnen</a>' : '') +
+          '<a class="btn" target="_blank" rel="noopener" href="' + esc(r.html_url) + '">Code</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function renderStats(){
+    var live = repos.filter(function(r){return r.has_pages;}).length;
+    stats.innerHTML =
+      '<div><b>' + repos.length + '</b>Projekte</div>' +
+      '<div><b>' + live + '</b>Live-Seiten</div>';
+  }
+
+  document.querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      mode = btn.getAttribute("data-mode");
+      render();
+    });
+  });
+  search.addEventListener("input", render);
+
+  fetch("https://api.github.com/users/" + USER + "/repos?per_page=100&sort=pushed")
+    .then(function(res){
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function(data){
+      repos = data.filter(function(r){
+        return !r.fork && !r.archived && r.name.toLowerCase() !== SELF;
+      });
+      if (!repos.some(function(r){return r.has_pages;})) mode = "all";
+      if (mode === "all"){
+        document.querySelectorAll(".tab").forEach(function(b){
+          b.classList.toggle("active", b.getAttribute("data-mode") === "all");
+        });
+      }
+      renderStats();
+      render();
+    })
+    .catch(function(){
+      grid.innerHTML = '<div class="state">Projekte konnten gerade nicht geladen werden.<br>' +
+        '<a class="btn" style="margin-top:14px" href="https://github.com/' + USER + '?tab=repositories">Direkt auf GitHub ansehen</a></div>';
+    });
+})();
+</script>
+</body>
+</html>
